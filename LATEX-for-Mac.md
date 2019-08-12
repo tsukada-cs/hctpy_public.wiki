@@ -1,9 +1,9 @@
-# Latex インストールからコンパイルまでの流れ
+# LATEX インストールからコンパイルまでの流れ
 
 参考は[こちら](https://texwiki.texjp.org/?TeX%20Live%2FMac#texlive-install-brew)
 
 ## 1. TeX Liveをインストール（Homebrewを使用）
-* GUI-Applications ありの場合（基本的にはこれでOK）
+* GUI-Applications ありの場合（基本的にはこれでOK。但しそれなりに容量が大きいです）
 ```
 $ brew cask install mactex
 $ sudo tlmgr update --self --all
@@ -107,7 +107,7 @@ $ dvipdfmx main
 ***
 
 # 論文化におけるサンプル（付録）
-### ディレクトリ構成
+## ディレクトリ構成
 ```
 sampletex/
 ├── main.tex
@@ -132,8 +132,8 @@ $ cd subpage
 $ touch abstract.tex introduction.tex data.tex method.tex result.tex discussion.tex conclusion.tex references.tex appendix.tex
 ```
 
-### 各ファイルの中身
-* main.tex
+## 各ファイルの中身
+### main.tex
 ```
 %% 宣言
 \documentclass[uplatex,a4paper,10pt,onecolumn,oneside,openany]{ujreport}
@@ -230,14 +230,14 @@ $ touch abstract.tex introduction.tex data.tex method.tex result.tex discussion.
 \end{document}
 ```
 
-* abstract.tex
+### abstract.tex
 ```
 2015年7月に正式運用を開始したひまわり8・9号は、
 以前の運輸多目的衛星(MTSAT-1R/2)に比べ、
 時空間分解能と波長分解能が大きく向上した(Besshoetal.,2016)。
 ```
 
-* introduction.tex
+### introduction.tex
 ```
 \section{はじめに}
 人間活動に莫大な損害を与える気象現象の一つに台風がある。
@@ -252,7 +252,7 @@ $ touch abstract.tex introduction.tex data.tex method.tex result.tex discussion.
 中心気圧・最大風速を推定するドボラック法(Dvorak method)である。
 ```
 
-* data.tex
+### data.tex
 ```
 \section{ひまわり８号台風機動観測データ}
 本研究では、ひまわり８号から観測した台風機動観測データを用いる。
@@ -287,43 +287,43 @@ $ touch abstract.tex introduction.tex data.tex method.tex result.tex discussion.
 \end{table}
 ```
 
-* method.tex
+### method.tex
 ```
 \section{台風中心位置の決定}
 準備として各台風画像に対し、台風中心位置を決定する。
 ```
 
-* result.tex
+### result.tex
 ```
 \section{風速推定}
 風速35.3 m/sが得られた。
 ```
 
-* discussion.tex
+### discussion.tex
 ```
 \section{推定誤差について}
 信頼区間95%以上の領域を以下のように計算した。
 ```
 
-* conclusion.tex
+### conclusion.tex
 ```
 \section{風速推定について}
 衛星から風速を求めることができた。
 ```
 
-* appendix.tex
+### appendix.tex
 ```
 \chapter{スプライン補間}
 \thispagestyle{fancy}
 本研究では中心位置の第一推定値としてベストトラックデータの中心位置を用いた。
 ```
 
-* references.tex
+### references.tex
 ```
 \bibitem{Bessho_etal2016} Bessho, K., K. Date, M. Hatashi, A. Ikeda, T. Imai, H. Inoue, Y. Kumagai, T. Miyakawa, H. Murata, T. Sumida, M. Suzuki, H. Taniguchi, H. Tsuchiyama, D. Uesawa, H. Yokota, and R. Yoshida, 2016: An introduction to Himawari-8/9 - Japan's new-generation geostationary meteorological satellites. J. Meteor. Soc. Japan, 94, 151-183.
 ```
 
-### コンパイル
+## コンパイル
 `sampletex`ディレクトリに移動して、以下のコマンドを実行
 ```
 $ uplatex main.tex
