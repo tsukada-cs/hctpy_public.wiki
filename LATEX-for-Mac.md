@@ -1,4 +1,4 @@
-# LATEX インストールからコンパイルまでの流れ
+# LATEX インストールガイド
 
 参考は[こちら](https://texwiki.texjp.org/?TeX%20Live%2FMac#texlive-install-brew)
 
@@ -76,8 +76,11 @@ sudo mktexlsr
 
 以上で、ヒラギノフォントを`pLaTeX`、`upLaTeX + dvipdfmx`でPDFに埋め込むことができる。
 
-## 4. Tex文書の作成
-適当`.tex`ファイルを作成する
+***
+
+# Tex文書の作成とコンパイル
+## 1. Texファイルの作成
+適当な`.tex`ファイルを作成する
 ```
 $ mkdir textest
 $ touch main.tex
@@ -93,7 +96,7 @@ $ touch main.tex
 \end{document}
 ```
 
-## 5. Texファイルのコンパイル
+## 2. Texファイルのコンパイル
 ```
 $ uplatex main.tex
 ```
@@ -129,7 +132,7 @@ $ mkdir -p sampletex/subpage
 $ cd sampletex
 $ touch main.tex
 $ cd subpage
-$ touch abstract.tex introduction.tex data.tex method.tex result.tex discussion.tex conclusion.tex references.tex appendix.tex
+$ touch abstract.tex introduction.tex data.tex method.tex result.tex discussion.tex conclusion.tex appendix.tex references.tex
 ```
 
 ## 各ファイルの中身
