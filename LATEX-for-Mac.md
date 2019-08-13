@@ -3,7 +3,7 @@
 参考は[こちら](https://texwiki.texjp.org/?TeX%20Live%2FMac#texlive-install-brew)
 
 ## 1. TeX Liveをインストール（Homebrewを使用）
-* GUI-Applications ありの場合（基本的にはこれでOK。但しそれなりに容量が大きいです）
+* GUI-Applications ありの場合(基本的にはこれでOK。但しそれなりに容量が大きいです。約6GB越え)
 ```
 $ brew cask install mactex
 $ sudo tlmgr update --self --all
@@ -16,7 +16,7 @@ $ brew cask install mactex-no-gui
 $ sudo tlmgr update --self --all
 $ sudo tlmgr paper a4
 ```
-* TeX Live をフルインストールしたくない場合は BasicTeX をインストールする
+* TeX Live をフルインストールしたくない場合は`BasicTeX`をインストールする(軽量です)
 ```
 $ brew cask install basictex
 $ sudo tlmgr update --self --all
@@ -101,7 +101,8 @@ $ touch main.tex
 $ uplatex main.tex
 ```
 これで`main.dvi`ファイルが生成される(`$ dviout main.dvi`で確認可能)
-次に、これをpdfに変換する
+
+## 3. dviファイルをpdfに変換
 ```
 $ dvipdfmx main
 ```
@@ -334,3 +335,23 @@ $ dvipdfmx main
 ```
 生成されたmain.pdfを確認して、正しく表示されていればOK。
 あとは[ここ](http://www.comp.tmu.ac.jp/tsakai/lectures/intro_tex.html)のようなサイトでTexの使い方に慣れれば、綺麗な文書が書けるようになる。
+
+## トラブルシューティング(随時更新)
+* `! LaTeX Error: File '〇〇.sty' not found.` のようなエラーが出る場合  
+　これは、**〇〇.sty** というTexパッケージが無いことによるエラー。  
+　`BasicTex`を使用していると起こりやすい。  
+　この場合、**〇〇.sty** というパッケージをインストールできれば良い。  
+　世界中に公開されているパッケージは[CTAN](https://texwiki.texjp.org/?CTAN)サーバーからダウンロードできる。または、パッケージ作成者のWebページからダウンロード可能。
+    1. 「〇〇.sty CTAN」などと検索し、パッケージファイルをダウンロードする
+        パッケージには **README**, **.sty**, **.dtx**, **.ins**, **pdf**, **.doc**などの拡張子がついたファイルがまとまっている。
+    2. ダウンロードしたパッケージファイルを`/usr/local/texlive/2019basic/texmf-dist/tex/latex/パッケージ名/}`となるように配置する
+        ただし、ダウンロードしたパッケージに **.sty** ファイルがない場合は、**.ins** と **.dtx** が存在するディレクトリに移動して
+        ```
+        latex 〇〇.ins
+        ```
+        を実行すると、**〇〇.sty**ファイルが生成されるので、その状態で上記のパスにファイルを置く。
+    3. TexLiveでは、大量のサーチパスの中から、データベースに登録されたパスだけからパッケージを探すため、データベースを更新する必要がある。そのため以下のコマンドを実行する：
+        ```
+        mktexlsr
+        ```
+        これで、本エラーは解消されるはず。もし解消されない場合は、適宜検索して対応してください。
