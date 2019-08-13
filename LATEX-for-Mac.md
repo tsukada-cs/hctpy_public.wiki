@@ -108,6 +108,10 @@ $ dvipdfmx main
 ```
 生成されたPDFファイルを`$ open main.pdf`などで確認する
 
+## (上記2,3をまとめて実行)
+```
+ptex2pdf -l -u main.tex 
+```
 ***
 
 # 論文化におけるサンプル（付録）
