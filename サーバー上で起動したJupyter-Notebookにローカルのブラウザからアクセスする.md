@@ -3,15 +3,14 @@
 ```
 $ jupyter notebook
 ```
-このとき、`Jupyter Notebook requires JavaScript.`で始まる画面が出た場合は、`q`を入力し、`y`で閉じる。
-
+このとき、`Jupyter Notebook requires JavaScript.`で始まる画面が出た場合は、`q`を入力し、`y`で閉じる。  
+画面に書き出されるURLをtokenも含めてコピーする。
 
 ## Step.2 サーバーのローカルホストにアクセス可能な状態にする
 別ターミナルを開き、以下のコマンドを実行
 ```
 $ ssh -L 8888:localhost:8888 {username}@{remotehost}
 ```
-画面に書き出されるURLをtokenも含めてコピーする。
 
 
 ## Step.3 ローカルからブラウザでノートブックにアクセス
