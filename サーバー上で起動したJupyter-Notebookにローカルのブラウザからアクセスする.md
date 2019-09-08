@@ -1,7 +1,7 @@
 ## Step.1 サーバー上でJupyter Notebookを起動
 サーバー上で以下のコマンドを実行
 ```
-$ Jupiter notebook
+$ jupyter notebook
 ```
 このとき、`Jupyter Notebook requires JavaScript.`で始まる画面が出た場合は、`q`を入力し、`y`で閉じる。
 
